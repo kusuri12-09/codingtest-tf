@@ -1,16 +1,21 @@
-dwarfs = [int(input()) for _ in range(9)]
-sum_dwarfs = sum(dwarfs)
+import sys
+input = sys.stdin.readline
 
-found = False
-for i in range(len(dwarfs)):
-    for j in range(i+1, len(dwarfs)):
-        if sum_dwarfs-(dwarfs[i]+dwarfs[j]) == 100:
-            dwarfs.pop(j)
-            dwarfs.pop(i)
-            found = True
+dwarf = [int(input()) for _ in range(9)]
+dwarf.sort()
+total = sum(dwarf)
+stop = False
+for i in range(9):
+    for j in range(9):
+        if i == j:
+            continue
+        if dwarf[i] + dwarf[j] == total - 100:
+            dwarf.pop(j)
+            dwarf.pop(i)
+            stop = True
             break
-    if found:
+    if stop:
         break
 
-dwarfs.sort()
-print(*dwarfs, sep='\n')
+for i in range(7):
+    print(dwarf[i])
